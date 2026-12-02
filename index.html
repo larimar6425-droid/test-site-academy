@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мебель от Ивана — мебель на заказ</title>
+<style>
+  :root {
+    --brown: #6b4a2b;
+    --brown-dark: #4a331d;
+    --beige: #f5efe6;
+    --accent: #c98a3d;
+    --text: #333;
+    --white: #fff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--text);
+    background: var(--beige);
+    line-height: 1.6;
+  }
+
+  /* ===== Шапка ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--brown-dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+
+  .nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    color: var(--white);
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+
+  .menu { display: flex; gap: 24px; list-style: none; }
+  .menu a {
+    color: var(--beige);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color .2s;
+  }
+  .menu a:hover { color: var(--accent); }
+
+  /* ===== Герой ===== */
+  .hero {
+    background: linear-gradient(rgba(40,26,14,.65), rgba(40,26,14,.65)),
+                linear-gradient(135deg, #8a6134, #5d3f22);
+    color: var(--white);
+    text-align: center;
+    padding: 110px 20px;
+  }
+  .hero h1 { font-size: 2.6rem; margin-bottom: 16px; }
+  .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: .9; }
+
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    padding: 14px 34px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+  .btn:hover { background: #b0762f; transform: translateY(-2px); }
+
+  /* ===== Секции ===== */
+  section { padding: 70px 20px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  h2 {
+    text-align: center;
+    color: var(--brown-dark);
+    font-size: 2rem;
+    margin-bottom: 40px;
+  }
+  h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin: 12px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ===== О нас ===== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+  }
+  .about-text { max-width: 720px; margin: 0 auto; text-align: center; }
+
+  .feature {
+    background: var(--white);
+    padding: 28px 22px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,.07);
+  }
+  .feature .icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .feature h3 { color: var(--brown); margin-bottom: 8px; font-size: 1.1rem; }
+
+  /* ===== Галерея ===== */
+  #gallery { background: var(--white); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
+    background: var(--white);
+    transition: transform .2s;
+  }
+  .card:hover { transform: translateY(-5px); }
+  .card .img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: rgba(255,255,255,.9);
+  }
+  .card .caption { padding: 14px 16px; font-weight: 600; color: var(--brown-dark); }
+
+  /* ===== Прайс ===== */
+  table {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: var(--white);
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td { padding: 14px 18px; text-align: left; }
+  th { background: var(--brown); color: var(--white); }
+  tr:nth-child(even) td { background: #faf6f0; }
+  td:last-child, th:last-child { text-align: right; }
+  .note { text-align: center; margin-top: 18px; color: #777; font-size: .95rem; }
+
+  /* ===== Форма ===== */
+  #order { background: var(--brown-dark); }
+  #order h2 { color: var(--white); }
+
+  form {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  input, select, textarea {
+    padding: 13px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    width: 100%;
+  }
+  textarea { resize: vertical; min-height: 100px; }
+
+  .success {
+    display: none;
+    max-width: 520px;
+    margin: 20px auto 0;
+    background: #3f7d44;
+    color: var(--white);
+    text-align: center;
+    padding: 14px;
+    border-radius: 6px;
+  }
+
+  /* ===== Подвал ===== */
+  footer {
+    background: #33220f;
+    color: #cbb99f;
+    text-align: center;
+    padding: 22px 20px;
+    font-size: .95rem;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.8rem; }
+    .menu { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Шапка -->
+<header>
+  <nav class="nav">
+    <a class="logo" href="#">Мебель <span>от Ивана</span></a>
+    <ul class="menu">
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#gallery">Галерея</a></li>
+      <li><a href="#price">Прайс</a></li>
+      <li><a href="#order">Заказать</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Герой -->
+<div class="hero">
+  <h1>Мебель на заказ по индивидуальным проектам</h1>
+  <p>Шкафы, кухни, столы и стеллажи из массива дерева. Гарантия 5 лет.</p>
+  <a class="btn" href="#order">Оставить заявку</a>
+</div>
+
+<!-- О нас -->
+<section id="about">
+  <div class="container">
+    <h2>О нас</h2>
+    <p class="about-text">
+      Мы — небольшая мастерская с 15-летним опытом. Делаем корпусную и мягкую мебель
+      по размерам клиента: от эскиза до установки. Работаем с массивом дуба, бука и сосны,
+      используем фурнитуру Blum и Hettich.
+    </p>
+    <div class="about-grid">
+      <div class="feature">
+        <div class="icon">📐</div>
+        <h3>Бесплатный замер</h3>
+        <p>Приедем, замерим и составим проект с 3D-визуализацией.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🪵</div>
+        <h3>Натуральные материалы</h3>
+        <p>Массив дерева и экологичные покрытия на выбор.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🛠️</div>
+        <h3>Сборка и установка</h3>
+        <p>Доставим и установим мебель под ключ в оговоренный срок.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">✅</div>
+        <h3>Гарантия 5 лет</h3>
+        <p>Гарантийное обслуживание и постгарантийный ремонт.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Галерея -->
+<section id="gallery">
+  <div class="container">
+    <h2>Галерея работ</h2>
+    <div class="gallery-grid">
+      <div class="card">
+        <div class="img" style="background:linear-gradient(135deg,#9c6b3c,#6b4a2b)">🛏️</div>
+        <div class="caption">Спальня из дуба</div>
+      </div>
+      <div class="card">
+        <div class="img" style="background:linear-gradient(135deg,#7a5230,#4a331d)">🍽️</div>
+        <div class="caption">Кухонный гарнитур «Орех»</div>
+      </div>
+      <div class="card">
+        <div class="img" style="background:linear-gradient(135deg,#b08348,#8a6134)">🚪</div>
+        <div class="caption">Шкаф-купе с зеркалом</div>
+      </div>
+      <div class="card">
+        <div class="img" style="background:linear-gradient(135deg,#6e5a3e,#3f220f)">📚</div>
+        <div class="caption">Стеллаж для библиотеки</div>
+      </div>
+      <div class="card">
+        <div class="img" style="background:linear-gradient(135deg,#8c7355,#5d4a33)">🪑</div>
+        <div class="caption">Обеденная группа</div>
+      </div>
+      <div class="card">
+        <div class="img" style="background:linear-gradient(135deg,#a06f35,#754d1f)">🛋️</div>
+        <div class="caption">Прихожая на заказ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Прайс -->
+<section id="price">
+  <div class="container">
+    <h2>Прайс-лист</h2>
+    <table>
+      <tr><th>Изделие</th><th>Срок</th><th>Цена от</th></tr>
+      <tr><td>Кухонный гарнитур</td><td>25–35 дней</td><td>85 000 ₽</td></tr>
+      <tr><td>Шкаф-купе</td><td>14–21 день</td><td>45 000 ₽</td></tr>
+      <tr><td>Спальный гарнитур</td><td>21–30 дней</td><td>70 000 ₽</td></tr>
+      <tr><td>Обеденный стол из массива</td><td>14 дней</td><td>28 000 ₽</td></tr>
+      <tr><td>Стеллаж / книжный шкаф</td><td>10–14 дней</td><td>22 000 ₽</td></tr>
+      <tr><td>Прихожая</td><td>14–21 день</td><td>35 000 ₽</td></tr>
+    </table>
+    <p class="note">Точная стоимость рассчитывается после замера и выбора материалов.</p>
+  </div>
+</section>
+
+<!-- Форма заказа -->
+<section id="order">
+  <div class="container">
+    <h2>Заказать мебель</h2>
+    <form id="orderForm">
+      <input type="text" name="name" placeholder="Ваше имя" required>
+      <input type="tel" name="phone" placeholder="Телефон" required>
+      <select name="product" required>
+        <option value="" disabled selected>Что хотите заказать?</option>
+        <option>Кухонный гарнитур</option>
+        <option>Шкаф-купе</option>
+        <option>Спальный гарнитур</option>
+        <option>Стол / стулья</option>
+        <option>Стеллаж</option>
+        <option>Другое</option>
+      </select>
+      <textarea name="comment" placeholder="Комментарий: размеры, материал, пожелания"></textarea>
+      <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+    <div class="success" id="successMsg">
+      Спасибо! Заявка отправлена — мы перезвоним вам в ближайшее время.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Мебель от Ивана © 2025 · Телефон: +7 900 000-00-00 · г. Екатеринбург</p>
+</footer>
+
+<script>
+  document.getElementById('orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
